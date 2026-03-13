@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Shop Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="background-decor"></div>
+
+  <div class="main-container">
+    <header>
+      <h1>Inventory <span>Dash</span></h1>
+      <button id="btnCargar" class="btn-primary">Sincronizar Catálogo</button>
+    </header>
+
+    <section class="controls-card">
+      <div class="search-box">
+        <input type="text" id="buscador" placeholder="Buscar por nombre...">
+      </div>
+      <div class="filter-box">
+        <select id="filtroCategoria">
+          <option value="">Todas las Categorías</option>
+          <option value="Tecnología">Tecnología</option>
+          <option value="Accesorios">Accesorios</option>
+          <option value="Audio">Audio</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="spinner" class="spinner oculto"></div>
+    <p id="mensaje" class="status-msg"></p>
+
+    <div id="sinResultados" class="error-msg oculto">
+      <p>⚠️ No se encontraron coincidencias.</p>
+    </div>
+
+    <div id="listaProductos" class="product-grid"></div>
+
+    <hr class="divider">
+
+    <section class="form-container">
+      <h2>Añadir Nuevo Producto</h2>
+      <form id="formProducto" class="glass-form">
+        <div class="form-group">
+          <input type="text" id="nombre" placeholder="Nombre del producto" required>
+        </div>
+        <div class="form-group">
+          <input type="number" id="precio" placeholder="Precio ($)" required>
+        </div>
+        <div class="form-group">
+          <select id="categoria" required>
+            <option value="" disabled selected>Categoría</option>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Audio">Audio</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Guardar Producto</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
